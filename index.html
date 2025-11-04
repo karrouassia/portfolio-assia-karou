@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assia Karrou | Développeuse Web & Digital Stylist</title>
+
+  <style>
+    /* ---- Font & Base ---- */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth;}
+    body { background: linear-gradient(120deg, #0e0e0e, #1a1a1a); color: #fff; overflow-x: hidden;}
+
+    /* ---- Navbar ---- */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 10%; z-index: 100;
+      background: rgba(10,10,10,0.85); backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .logo { font-size: 1.8rem; font-weight: 600; color: #fff; letter-spacing: 1px;}
+    .logo span { color: #e6b800; animation: pulse 2s infinite; }
+
+    nav ul { display: flex; gap: 25px; list-style: none; }
+    nav a {
+      text-decoration: none; color: #fff; font-weight: 400; position: relative;
+      transition: 0.3s;
+    }
+    nav a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 2px; background: #e6b800; transition: 0.4s;
+    }
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: #e6b800; }
+
+    /* ---- Hero ---- */
+    .hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; flex-direction: column;
+      background: linear-gradient(120deg, #111, #222);
+      background-size: 300% 300%;
+      animation: gradientMove 8s ease infinite;
+      padding: 0 10%;
+    }
+    .hero h1 {
+      font-size: 3rem; margin-bottom: 15px;
+      animation: fadeInDown 1.5s ease;
+    }
+    .hero h1 span { color: #e6b800; text-shadow: 0 0 15px rgba(230,184,0,0.7); }
+    .hero p {
+      font-size: 1.2rem; color: #ccc; max-width: 700px;
+      animation: fadeInUp 2s ease;
+    }
+    .btn {
+      display: inline-block; margin-top: 30px; padding: 12px 30px;
+      background: linear-gradient(90deg, #e6b800, #ffcc33);
+      color: #000; border-radius: 50px;
+      text-decoration: none; font-weight: 600; transition: 0.4s;
+      animation: fadeIn 3s ease;
+    }
+    .btn:hover { transform: scale(1.08); box-shadow: 0 0 25px #e6b800; }
+
+    /* ---- About ---- */
+    .about {
+      padding: 100px 10%; background: #141414; text-align: center;
+      animation: fadeIn 2s ease;
+    }
+    .about h2 { color: #e6b800; font-size: 2.2rem; margin-bottom: 20px; }
+    .about p {
+      color: #ddd; line-height: 1.8; max-width: 800px; margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* ---- Projects ---- */
+    .projects {
+      padding: 100px 10%; background: #0e0e0e; text-align: center;
+    }
+    .projects h2 { color: #e6b800; font-size: 2.2rem; margin-bottom: 40px; }
+    .project-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+    }
+    .card {
+      background: #1e1e1e; border-radius: 15px; padding: 25px;
+      transition: 0.4s; box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      border: 1px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 40px rgba(230,184,0,0.3);
+      border-color: #e6b800;
+    }
+    .card h3 { color: #fff; margin-bottom: 10px; font-size: 1.3rem; }
+    .card p { color: #aaa; font-size: 0.95rem; }
+
+    /* ---- Contact ---- */
+    .contact {
+      padding: 100px 10%; text-align: center; background: #141414;
+    }
+    .contact h2 { color: #e6b800; font-size: 2.2rem; margin-bottom: 15px; }
+    .contact p {
+      color: #ddd; max-width: 700px; margin: 0 auto 30px;
+    }
+    .contact a {
+      display: inline-block; margin-top: 10px;
+      color: #000; font-weight: 600;
+      background: linear-gradient(90deg, #e6b800, #ffcc33);
+      text-decoration: none; padding: 12px 28px; border-radius: 40px;
+      transition: 0.4s; box-shadow: 0 0 10px rgba(230,184,0,0.3);
+    }
+    .contact a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #e6b800;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center; padding: 25px; color: #888; background: #0a0a0a;
+      border-top: 1px solid #222;
+      font-size: 0.9rem;
+    }
+
+    /* ---- Animations ---- */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    /* ---- Scroll Reveal ---- */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* ---- Responsive ---- */
+    @media(max-width: 800px) {
+      .hero h1 { font-size: 2.3rem; }
+      .about p, .contact p { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Assia<span>.</span></div>
+    <nav>
+      <ul>
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Salut, je suis <span>Assia Karrou</span></h1>
+    <p>
+  <p>
+  Je suis Assia Karrou, développeuse web en formation d’ingénierie informatique. 
+  Ma force : combiner précision technique et créativité visuelle pour créer des sites élégants, modernes et fonctionnels. 
+  J’aime donner vie à des expériences digitales qui reflètent le style et la personnalité de chaque projet.
+</p>
+
+    <a href="#projects" class="btn">Découvrir mes projets</a>
+  </section>
+
+  <section class="about reveal" id="about">
+    <h2>À propos de moi</h2>
+    <p><p>
+  Passionnée par le développement web, je mets un point d’honneur à créer des interfaces à la fois modernes, fluides et intuitives. 
+  Étudiante en ingénierie informatique, je maîtrise les fondements techniques du code tout en y intégrant une touche créative et esthétique. 
+  Mon objectif est de concevoir des expériences digitales professionnelles, harmonieuses et centrées sur l’utilisateur, où chaque détail compte.
+</p>
+</p>
+  </section>
+
+  <section class="projects reveal" id="projects">
+    <h2>Mes Projets</h2>
+    <div class="project-grid">
+      <div class="card">
+        <h3>Portfolio Personnel</h3>
+        <p>Un site moderne et responsive développé en HTML, CSS et JavaScript pour présenter mes compétences et créations.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Planting System</h3>
+        <p>Projet IoT en C++ et Firebase permettant de surveiller la température et l’humidité d’une plante en temps réel.</p>
+      </div>
+      <div class="card">
+        <h3>Virtual Styling App</h3>
+        <p>Prototype d’application web pour recommander des tenues selon la morphologie et le style de l’utilisateur.</p>
+      </div>
+    </div>
+  </section>
+<section class="contact reveal" id="contact">
+  <h2>Travaillons ensemble</h2>
+  <p>Envie de collaborer avec moi ? Je suis toujours ouverte à de nouveaux projets web, missions freelance ou opportunités créatives.</p>
+
+  <div class="contact-info">
+    <div class="info-box">
+      <h3>📧 Email</h3>
+      <a href="mailto:karrouassia@gmail.com" class="info-link">karrouassia@gmail.com</a>
+    </div>
+
+    <div class="info-box">
+      <h3>Téléphone</h3>
+      <a href="tel:+21621605342" class="info-link">+216 21 605 342</a>
+    </div>
+</section>
+
+  <footer>
+    <p>© 2025 Assia Karrou — Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    // Animation au scroll
+    window.addEventListener('scroll', reveal);
+    function reveal() {
+      let reveals = document.querySelectorAll('.reveal');
+      for(let i=0; i<reveals.length; i++) {
+        let windowHeight = window.innerHeight;
+        let revealTop = reveals[i].getBoundingClientRect().top;
+        let revealPoint = 150;
+        if(revealTop < windowHeight - revealPoint) {
+          reveals[i].classList.add('active');
+        } else {
+          reveals[i].classList.remove('active');
+        }
+      }
+    }
+  </script>
+</body>
+</html>
